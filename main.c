@@ -3,12 +3,12 @@
 #include <time.h>
 
 
-void bubbleSort(int arr[], int n);      
-void insertionSort(int arr[], int n);    
-void selectionSort(int arr[], int n);    
+unsigned long long bubbleSort(int arr[], int n);
+unsigned long long insertionSort(int arr[], int n);
+unsigned long long selectionSort(int arr[], int n);
 
-void merge_sort(int a[], int length);    
-void quickSort(int arr[], int length);   
+unsigned long long merge_sort(int a[], int length);
+unsigned long long quickSort(int arr[], int length);
 void copyArray(int dest[], int src[], int n) {
     for (int i = 0; i < n; i++)
         dest[i] = src[i];
@@ -29,59 +29,67 @@ int main() {
     clock_t begin, end;
     double t;
     double bubbleTime, insertionTime, selectionTime, mergeTime, quickTime;
+    unsigned long long bubbleOperations, insertionOperations;
+    unsigned long long selectionOperations, mergeOperations, quickOperations;
 
     printf("Sorting %d elements\n", n);
+    printf("Operations count element comparisons and array-element assignments.\n");
     printf("========================================\n");
 
     /* ---------- Bubble Sort  */
     copyArray(arr, original, n);
     begin = clock();
-    bubbleSort(arr, n);
+    bubbleOperations = bubbleSort(arr, n);
     end = clock();
     t = (double)(end - begin) / CLOCKS_PER_SEC;
     bubbleTime = t;
     printf("Bubble Sort      : %f seconds\n", t);
     printf("Time complexity  : O(n^2)\n");
+    printf("Operations       : %llu\n", bubbleOperations);
 
     /* ---------- Insertion Sort ---------- */
     copyArray(arr, original, n);
     begin = clock();
-    insertionSort(arr, n);
+    insertionOperations = insertionSort(arr, n);
     end = clock();
     t = (double)(end - begin) / CLOCKS_PER_SEC;
     insertionTime = t;
     printf("Insertion Sort   : %f seconds\n", t);
     printf("Time complexity  : Best O(n), average/worst O(n^2)\n");
+    printf("Operations       : %llu\n", insertionOperations);
 
     /* ---------- Selection Sort ---------- */
     copyArray(arr, original, n);
     begin = clock();
-    selectionSort(arr, n);
+    selectionOperations = selectionSort(arr, n);
     end = clock();
     t = (double)(end - begin) / CLOCKS_PER_SEC;
     selectionTime = t;
     printf("Selection Sort   : %f seconds\n", t);
     printf("Time complexity  : O(n^2)\n");
+    printf("Operations       : %llu\n", selectionOperations);
 
     /* ---------- Merge Sort ---------- */
     copyArray(arr, original, n);
     begin = clock();
-    merge_sort(arr, n);  
+    mergeOperations = merge_sort(arr, n);
     end = clock();
     t = (double)(end - begin) / CLOCKS_PER_SEC;
     mergeTime = t;
     printf("Merge Sort       : %f seconds\n", t);
     printf("Time complexity  : O(n log n)\n");
+    printf("Operations       : %llu\n", mergeOperations);
 
     /* ---------- Quick Sort ---------- */
     copyArray(arr, original, n);
     begin = clock();
-    quickSort(arr, n);  
+    quickOperations = quickSort(arr, n);
     end = clock();
     t = (double)(end - begin) / CLOCKS_PER_SEC;
     quickTime = t;
     printf("Quick Sort       : %f seconds\n", t);
     printf("Time complexity  : Average O(n log n), worst O(n^2)\n");
+    printf("Operations       : %llu\n", quickOperations);
 
     const char *fastestAlgorithm = "Bubble Sort";
     double fastestTime = bubbleTime;
