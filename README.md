@@ -16,3 +16,15 @@ The requirements for each program are:
 
 Finally:
 Conduct a comparative analysis of the five sorting algorithms and determine the most efficient method for sorting an array based on the obtained results.
+
+to run the program
+### How to Compile and Run
+
+To compile all sorting algorithms together, open your terminal and run:
+
+```bash
+gcc main.c bubbleSort.c insertionSort.c selectionSort.c mergeSort.c quickSort.c -o sorting
+```
+then run :
+```bash
+./sorting ```
