@@ -1,5 +1,5 @@
 #include <stdio.h>
- void SelectionSort(int arr[], int n){
+void selectionSort(int arr[], int n) {
     for (int i = 0; i < n - 1; i++) {
         int min_index = i;
 
